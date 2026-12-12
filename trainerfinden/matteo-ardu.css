@@ -1,0 +1,17 @@
+.profile-inner{padding-block:clamp(28px,4vw,64px);gap:clamp(22px,5vw,74px)}.profile-inner img{width:100%;height:auto;display:block;border-radius:20px}figure{margin:0}figcaption{margin-top:10px;font-size:15px;color:var(--neon)}.tip{border-top:1px solid #65968a}.tip h2{font-size:clamp(33px,4vw,60px);line-height:1.05;letter-spacing:-.05em}.tip ol{padding-left:1.4em;font:17px/1.48 Arial,sans-serif;max-width:52ch}.tip li{margin:12px 0;padding-left:6px}.tip li::marker{color:var(--neon);font-weight:bold}.tip strong{color:var(--neon)}.profile-body>p:not(.eyebrow){max-width:50ch}@media(max-width:850px){.profile-inner{display:flex;flex-direction:column;align-items:stretch}.profile-inner img,figure{max-width:420px;margin:auto}.tip figure{order:2}.profile-body{padding:0}}@media(min-width:851px){.tip figure{grid-column:1;grid-row:1}.tip .profile-body{grid-column:2}}
+
+[data-layout="tf-matteo-ardu0"]{margin:0;font-size:clamp(48px,7vw,104px);line-height:.96;letter-spacing:-.06em}
+/* Premium profile badge, top right of the profile header */
+.profile-inner{position:relative}
+.premium-marke{position:absolute;top:clamp(12px,1.6vw,22px);right:var(--margin);display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 11px;border:1px solid #4f7a70;border-radius:50px;color:var(--neon);font:650 .75rem/1 Space,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.premium-marke:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--neon)}
+@media(max-width:850px){.profile-inner{padding-top:52px}}
+
+/* Only the example link targets this navigation. */
+#beispiel{display:none;scroll-margin-top:160px;background:#e2ece1;padding:8px var(--margin);gap:4px 32px;flex-wrap:wrap;justify-content:center}
+#beispiel:target{display:flex}
+#beispiel a{gap:8px;max-width:100%;overflow-wrap:anywhere;min-height:44px}
+#beispiel a:first-child{text-decoration:underline}
+#beispiel .primary{padding-inline:16px}
+#beispiel a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:365px){#beispiel a{font-size:.875rem}}

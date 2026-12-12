@@ -1,0 +1,30 @@
+.top{display:flex;justify-content:space-between;align-items:center;min-height:74px}
+.top .languages{margin-left:0!important;display:flex}
+#status{font-size:.875rem;color:var(--green);font-weight:600;line-height:1.2}
+#content:focus{outline:none}
+.intro,.label,.note,.return{width:min(940px,100% - 2*var(--margin));margin-inline:auto}
+.intro{padding:clamp(10px,2.1vw,27px) 0;color:var(--paper)}
+.intro h1{font-size:clamp(2rem,4.6vw,4.25rem);letter-spacing:-.06em;line-height:1.03}
+.intro h1 span{color:var(--neon)}
+.intro p,.note p{font:1rem/1.45 Arial,sans-serif;margin:10px 0 0}
+.intro p{color:#d5e8e2}
+.label{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:baseline;color:#d5e8e2;font-size:1rem;margin-block:8px 4px}
+.label strong{font-size:clamp(1.25rem,2vw,1.56rem);color:var(--neon);letter-spacing:-.035em}
+.label.second{margin-top:24px}
+.note{padding:22px 0 30px}
+.note strong{font-size:1.1rem}
+.note p:first-of-type{font-size:.9rem;color:var(--green)}
+.note a,.return a{display:inline-flex;align-items:center;min-height:48px;color:var(--green);font-weight:650}
+.return{padding-bottom:6px}
+.profile-inner .premium-marke{background:none}
+.profile [data-layout]{overflow-wrap:anywhere}
+#trainer .thema{max-width:100%;overflow-wrap:anywhere}
+#trainer .thema svg{flex-shrink:0}
+@media(max-width:680px){.intro,.label,.note,.return{width:calc(100% - 32px)}.top{min-height:62px;padding:8px 14px;flex-wrap:wrap;gap:4px}.top .logo{width:min(45vw,166px)}#status{order:3;flex-basis:100%;font-size:.8rem;margin-bottom:4px}.label{font-size:.91rem;gap:0 12px}.intro p{font-size:.95rem}.label.second{margin-top:18px}}
+.intro{padding-block:12px}
+.intro h1{font-size:clamp(1.9rem,3.8vw,3rem)}
+.top nav.languages{width:max-content;justify-content:center;flex:0 0 auto}
+.top .languages a{padding:0}
+
+@media(max-width:680px){.intro{padding-block:5px}.intro h1{font-size:clamp(1.7rem,6.8vw,2.1rem)}.label.second{margin-top:14px}.intro p{margin-block:7px}.label{margin-top:4px}}
+.return a{font-size:1rem}.return{width:auto;max-width:1600px;padding-inline:var(--margin)}.note{line-height:1.4}.note p:last-child{font-size:.875rem}.foot{padding-block:16px;flex-wrap:wrap;gap:6px 12px}.foot small{font:14px/1.4 Arial,sans-serif}.foot nav{flex-wrap:wrap}.foot a{font-size:.88rem}.intro p strong{color:var(--neon)}.profile-body h1{overflow-wrap:anywhere} .top .languages a{min-width:44px} .misc{background:#e2ece1} #trainer .label{margin-bottom:6px} @media(max-width:480px){.label.second{display:block}.label.second span{display:block;margin-top:3px}.intro p{max-width:34ch}}
