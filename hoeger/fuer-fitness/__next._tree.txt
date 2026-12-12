@@ -1,5 +1,5 @@
-:HL["/kinevato-design-studies/hoeger/_next/static/chunks/0nth7kaj752lk.css","style"]
+:HL["/kinevato-design-studies/hoeger/_next/static/chunks/08a6tuigm7egl.css","style"]
 :HL["/kinevato-design-studies/hoeger/_next/static/media/051742360c26797e-s.p.0f97p8c3305p~.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/kinevato-design-studies/hoeger/_next/static/media/83afe278b6a6bb3c-s.p.0ppem4h4u4.as.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-:HL["/kinevato-design-studies/hoeger/_next/static/chunks/10bw3uuja87fk.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":0,"slots":{"children":{"name":"(de)","param":null,"prefetchHints":16,"slots":{"children":{"name":"fuer-fitness","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"LwJ2dZrGoxmE5FKVXiT1B"}
+:HL["/kinevato-design-studies/hoeger/_next/static/chunks/0eya1~yu6u9ay.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":0,"slots":{"children":{"name":"(de)","param":null,"prefetchHints":16,"slots":{"children":{"name":"fuer-fitness","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"rYeY4FipKH-GgRmHfRmkW"}
