@@ -52,6 +52,19 @@ body.portal-studio form .offline-info { font-size:14px; padding:0 0 15px; border
 body.portal-studio .form-panel form .offline-info a.thread,body.portal-studio .status-panel form .offline-info a.thread {
   color:var(--form-accent); margin:8px 0 0; gap:10px; font-size:15px;
 }
+body.portal-studio .return-login { margin:18px 0 0 }
+body.portal-studio .return-login a[data-surface=back] { font-size:16px; color:var(--form-accent) }
+body.portal-studio .return-login a[data-surface=back]:is(:focus-visible,:hover) { color:white }
+body.portal-studio .flow-intro .verified {
+  gap:4px; padding:16px 20px; margin-block:24px;
+  background:linear-gradient(115deg,#143942,#0a252e);
+  border:1px solid #41696e; border-left:3px solid var(--form-accent);
+  border-radius:var(--small-radius); box-shadow:inset 0 1px #d2fff81f,0 3px 6px #010f1540;
+}
+body.portal-studio .flow-intro .verified strong {
+  font-size:13px; font-weight:550; letter-spacing:.03em; color:var(--form-accent)
+}
+body.portal-studio .flow-intro .verified span { color:var(--form-ink); font-size:17px }
 body.portal-studio form .offline-info .thread:is(:hover,:focus-visible) .caption { color:white }
 body.portal-studio .form-panel :is(h1,h2) { color:var(--form-ink) }
 body.portal-studio .form-panel .form-field { margin:19px 0 }
@@ -149,10 +162,16 @@ body .preview-form .form-actions p a[data-surface],body .preview-form .privacy-n
 body .preview-form .form-actions p a[data-surface]:hover,body .preview-form .privacy-note a[data-surface]:hover { color:white }
 body form [data-surface=check]:disabled { outline-offset:3px }
 body.portal-studio .form-panel form [data-surface=check]:disabled {
-  background-color:#061a21; border-color:#70989c; border-radius:7px; margin-right:4px;
+  background-color:#061a21; border-color:#70989c; border-radius:7px; margin:0 2px 0 0;
+  width:24px; height:24px;
 }
 body.portal-studio .form-panel :is(label[for^="id_interests_"],label.check-label) {
   font:500 16px/1.5 'Space Grotesk',Space,Athlevato,Arial,sans-serif; display:flex; gap:10px; align-items:flex-start;
+}
+body.portal-studio .form-panel #id_interests label {
+  padding:12px; border:1px solid var(--form-edge); border-radius:var(--small-radius);
+  background:linear-gradient(125deg,#183d44,#0b252c 87%); color:var(--form-ink);
+  box-shadow:inset 0 1px #c7fff31a,0 2px 3px #01101555; cursor:not-allowed;
 }
 body:is(.ath-home,.studio-ugc,.portal-studio) form button[data-surface=locked]:disabled {
   width:100%; min-height:55px; border:1px solid #7ca8a963; padding-left:1.16em;

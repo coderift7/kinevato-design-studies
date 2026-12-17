@@ -1,9 +1,12 @@
 (() => {
   const alternate = document.querySelector('.languages a:not([aria-current])');
-  const target = alternate.getAttribute('href');
-  function copyFragment() { alternate.setAttribute('href', target + location.hash); }
+  const current = document.querySelector('.languages a[aria-current]');
+  // The selected language should never refresh a half-filled enquiry.
+  current.addEventListener('click', event => event.preventDefault());
+  function copyFragment() { alternate.hash = location.hash; }
   copyFragment();
   window.addEventListener('hashchange', copyFragment);
+  document.addEventListener('ath-section', copyFragment);
   document.addEventListener('submit', event => event.preventDefault(), true);
   const nav = document.querySelector('.site-header nav, .portal-header nav');
   if (!nav) return;

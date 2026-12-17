@@ -125,7 +125,7 @@
   });
   box.addEventListener('focusin',stop);
   box.addEventListener('focusout',()=>queueMicrotask(schedule));
-  box.addEventListener('keydown',e=>{
+  chapters.addEventListener('keydown',e=>{
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (e.key==='ArrowRight' || e.key==='ArrowLeft') {
       e.preventDefault();

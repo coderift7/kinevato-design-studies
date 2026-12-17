@@ -255,16 +255,3 @@
   }
   if(window.IntersectionObserver&&window.ResizeObserver)document.querySelectorAll('.faq-heading').forEach(mount);
 })();
-
-// A shared link to the fee examples should also work from the brand tab.
-(() => {
-  const fees=document.getElementById('honorar');
-  if(!fees)return;
-  function showFees(){
-    if(location.hash!=='#honorar')return;
-    if(fees.closest('[hidden]'))document.querySelector('[aria-controls="faq-models"]')?.click();
-    fees.open=true;
-  }
-  showFees();
-  window.addEventListener('hashchange',showFees);
-})();

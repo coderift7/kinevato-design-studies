@@ -111,6 +111,12 @@
       card.classList.add('arrived');
     }));
   }
+  // Change the shareable fragment without scrolling away from the tapped control.
+  function rememberSection(id) {
+    if (!id || location.hash === '#'+id) return;
+    history.replaceState(history.state, '', '#'+id);
+    document.dispatchEvent(new Event('ath-section'));
+  }
   const faq = document.querySelector('.audience-faq');
   if (faq) {
     const sections = [faq,document.querySelector('.business-faq')];
@@ -124,9 +130,12 @@
       b.type='button';
       b.dataset.surface='switch';
       s.id = i ? 'faq-marken' : 'faq-models';
-      b.textContent = i ? (en?'For brands':'Für Unternehmen') : (en?'For models':'Für Models');
+      b.textContent = i ? (en?'For brands':'Für Marken') : (en?'For models':'Für Models');
       b.setAttribute('aria-controls',s.id);
-      b.onclick = () => select(i);
+      b.onclick = () => {
+        select(i);
+        rememberSection(s.querySelector('details[open]')?.id || s.id);
+      };
       group.append(b);
       return b;
     });
@@ -137,8 +146,10 @@
       });
     }
     function route(hash=location.hash) {
-      if(['#unternehmen','#produktionsanfrage','#faq-marken'].includes(hash)) select(1);
-      else if(['#menschen','#bewerbung','#faq-models','#auszeichnungen'].includes(hash))select(0);
+      const owner=document.getElementById(hash.slice(1))?.closest('.audience-faq');
+      if (owner) select(sections.indexOf(owner));
+      else if(['#unternehmen','#produktionsanfrage'].includes(hash)) select(1);
+      else if(['#menschen','#bewerbung','#auszeichnungen'].includes(hash))select(0);
     }
     select(0);route();
     // Switch the FAQ before native fragment navigation measures the destination.
@@ -149,6 +160,24 @@
     });
     window.addEventListener('hashchange',()=>route());
   }
+  // The German and English pages use matching IDs for each question.
+  const answers=document.querySelectorAll('details.answer[id]');
+  if(answers.length) {
+    function revealQuestion() {
+      const linked=document.getElementById(location.hash.slice(1));
+      if(linked?.matches('details.answer')) linked.open=true;
+    }
+    revealQuestion();
+    window.addEventListener('hashchange',revealQuestion);
+    answers.forEach(answer=>answer.addEventListener('toggle',()=>{
+      if (answer.closest('[hidden]') || answer.classList.contains('folding')) return;
+      if (answer.open) rememberSection(answer.id);
+      else if (location.hash==='#'+answer.id) {
+        const section=answer.closest('.audience-faq, .faq-section');
+        rememberSection(section?.querySelector('details[open]')?.id || section?.id || 'angebot');
+      }
+    }));
+  }
   const progress=document.createElement('div');
   progress.className='reading-progress';
   progress.setAttribute('aria-hidden','true');
@@ -158,5 +187,6 @@
   }
   window.addEventListener('scroll',paint,{passive:true});
   window.addEventListener('resize',paint);
+  if (window.ResizeObserver) new ResizeObserver(paint).observe(document.body);
   paint();
 })();
