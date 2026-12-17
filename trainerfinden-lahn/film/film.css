@@ -1,0 +1,57 @@
+/* Keep the original three pictures available when video is blocked or off. */
+.frames picture.on img{animation:none}
+.frames picture{transition:opacity .32s ease}
+.frames #film{
+  position:absolute;inset:0;display:block;object-fit:cover;
+  width:100%;height:100%;object-position:64% 30%;
+  pointer-events:none;opacity:0;z-index:-1;
+}
+.frames #film.visible{opacity:1}
+#start .stops button[aria-current]::after{
+  animation:none;transform:scaleX(var(--progress,0));
+}
+#start .stops button[aria-current] span::before{
+  animation:none;left:calc(100% * var(--progress,0));
+}
+#start .stops button.seen::after{transform:scaleX(1);opacity:.69}
+#filmstatus{position:absolute;bottom:2px;color:white;font-size:13px;background:#041c1d}
+#toggle{color:var(--mint);border-color:#b3feddc4}
+#toggle:hover{color:var(--deep);background:var(--mint)}
+@media(max-width:1100px){
+  .frames #film{object-position:68% center}
+}
+@media(min-width:761px) and (max-width:900px){
+  .frames #film{object-position:72% center}
+}
+@media(max-width:760px){
+  .frames #film{object-position:91% 50%}
+  #start[data-page="1"] #film{object-position:95% center}
+  #start[data-page="2"] #film{object-position:99% center}
+}
+@media(prefers-reduced-motion:reduce){
+  #start .stops button[aria-current] span::before{display:none}
+  #start .stops button[aria-current]::after{transform:none}
+}
+@media(min-width:1101px){
+  #start[data-page="2"] #film{object-position:93% 15%}
+}
+@media(min-width:761px) and (max-width:1100px){
+  #start[data-page="2"] #film{object-position:83% 15%}
+}
+#start[data-page="2"] .frames::after{
+  box-shadow:inset 0 90px 70px -48px #0017186b;
+}
+@media(max-width:760px){
+  #start[data-page="2"] .frames::after{box-shadow:inset 0 38px 35px -20px #00171870}
+}
+#readfilm{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;margin:-12px 0 -12px 10px;color:white;font-size:14px;font-weight:600;letter-spacing:0}
+#readfilm:hover{color:var(--mint)}
+#readfilm svg{width:19px;height:19px}
+@media(max-width:900px){
+  #readfilm span{display:none}
+  #readfilm{margin-left:0}
+}
+@media(max-width:355px){
+  #start .kicker{gap:4px;letter-spacing:.065em;font-size:10px}
+  #start .kicker i{width:14px}
+}
