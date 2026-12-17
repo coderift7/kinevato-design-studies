@@ -1,0 +1,16 @@
+.product-fit {--fit-surface:#091e24;list-style:none;padding:0;display:grid;gap:8px;margin:18px 0}
+.product-fit li {display:flex;align-items:center;gap:10px;font:500 14px/1.35 'Space Grotesk',sans-serif;color:#c5d5d8}
+.product-fit li strong {font-weight:650;color:#fff}
+.product-fit svg,.casting .toggle svg {display:block;width:28px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.product-fit [data-fit=yes] svg {color:#62f5d6}
+.product-fit :is([data-fit=no],[data-fit=exclusive]) svg {color:#ffb59c}
+.product-fit .fit-gap {stroke:var(--fit-surface);stroke-width:5.5}
+.product-fit .fit-mark {stroke-width:2.55}
+.product-fit.compact {margin:0}
+.product-fit.compact li {font-size:14px}
+#unternehmen .casting-entrance {display:flex;align-items:center;justify-content:space-between;gap:16px 36px;flex-wrap:wrap;margin:30px 0 20px;padding:clamp(22px,3vw,42px);border-radius:22px;color:#f6faf3;background:radial-gradient(ellipse at 75% 0%,#1d4c50,transparent 70%),#06191e;box-shadow:inset 0 1px #85bdbf77,0 12px 25px #0f292820}
+#unternehmen .casting-entrance h3 {font:400 clamp(29px,3.2vw,52px)/1.12 Anton,Impact,sans-serif;letter-spacing:0;text-transform:uppercase;margin:0;color:inherit}
+#unternehmen .casting-entrance p {font:500 16px/1.45 'Space Grotesk',sans-serif;margin:.55em 0 0;color:#d0e4e6;max-width:48ch}
+#unternehmen .casting-entrance a {margin:0;flex-shrink:0;max-width:100%}
+#unternehmen .entry-status {border-top:none}
+@media(max-width:550px){#unternehmen .casting-entrance{padding:22px 16px}#unternehmen .casting-entrance a {width:100%;font-size:15px}}
