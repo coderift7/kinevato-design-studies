@@ -1,0 +1,40 @@
+/* Image credits have their own baseline, clear of the picture and its controls. */
+body .image-note {
+  display:block; font:450 clamp(11px,.8vw,13px)/1.4 'Space Grotesk',Space,Athlevato,Arial,sans-serif;
+  letter-spacing:.025em; color:#a3b6b9; text-align:right; text-transform:none; margin:0;
+}
+body.ath-home #spot+.draft-notice {
+  display:flex; align-items:center; justify-content:space-between; gap:5px; flex-wrap:wrap;
+  padding:10px max(5.2vw,calc((100vw - 1650px)/2)) 0;
+  background:transparent; color:#a3b6b9; border:0;
+  font:450 clamp(11px,.8vw,13px)/1.4 'Space Grotesk',Space,Athlevato,Arial,sans-serif; letter-spacing:.025em;
+}
+.ath-home .talent-card>.image-note { padding-top:10px }
+.ath-home .business-options .shot { margin-bottom:13px }
+.ath-home .business-options .option-meta { display:flex; justify-content:space-between; align-items:baseline; gap:8px; width:100% }
+.ath-home .option-meta .image-note,body.studio-ugc .concept .image-note { color:#536468 }
+.ath-home #profile-dialog .dialog-image {
+  display:flex; flex-direction:column; --note-size:32px;
+}
+.ath-home #profile-dialog .profile-window { flex:1 0 auto; height:auto }
+.ath-home #profile-dialog .dialog-image>.image-note {
+  height:var(--note-size); padding:0 16px; display:flex; justify-content:flex-end; align-items:center;
+}
+.ath-home #profile-dialog .dialog-image .view-mode { bottom:calc(var(--note-size) + 18px) }
+body.studio-ugc .concept .take { margin-bottom:0 }
+body.studio-ugc .concept .image-note { padding-top:8px; margin-bottom:8px }
+body.studio-ugc .hero-visual+.image-note { position:absolute; bottom:0; right:var(--gutter); padding-top:9px }
+body.studio-ugc .hero .hero-visual { bottom:30px }
+@media(max-width:760px) {
+  .ath-home #profile-dialog .profile-window { height:min(56svh,110vw) }
+  .ath-home #profile-dialog .dialog-image>.image-note { padding-inline:22px }
+  .ath-home #profile-dialog .dialog-copy { padding-top:4px }
+  body.studio-ugc .hero .hero-visual { bottom:auto; height:min(90vw,456px) }
+  body.studio-ugc .hero-visual+.image-note { position:static; padding-top:6px; margin:0 0 20px }
+  body.studio-ugc .hero .hero-copy { margin-top:0 }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) body.studio-ugc .concept .take.arrived,
+  html:not(.still) body.ath-home .business-options .shot.arrived { animation:photo-in .6s var(--ease-out) both }
+}
+@keyframes photo-in { from { opacity:.15 } to { opacity:1 } }
