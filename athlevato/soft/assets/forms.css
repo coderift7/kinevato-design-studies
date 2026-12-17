@@ -72,7 +72,7 @@ body.portal-studio .form-panel .form-field>label:not(.check-label) {
 body.portal-studio .form-panel .form-field>label:not(.check-label) { margin-bottom:9px }
 body form.preview-form :is(.fields,.form-grid) label:is(.wide,.full) { grid-column:1/-1 }
 body .preview-form label .required-mark,body.portal-studio .form-panel .form-field .required-mark { color:var(--form-accent) }
-body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well]:disabled {
+body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well] {
   --well-color:#061a21;
   --inlay-icon-size:19px;
   display:block; font:450 16px/1.45 'Space Grotesk',Space,Athlevato,Arial,sans-serif;
@@ -88,13 +88,54 @@ body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well
 body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon]::placeholder {
   color:#9fb9be; -webkit-text-fill-color:#9fb9be; opacity:1;
 }
-body:is(.ath-home,.studio-ugc,.portal-studio) form textarea[data-icon][data-surface=well]:disabled {
+body:is(.ath-home,.studio-ugc,.portal-studio) form textarea[data-icon][data-surface=well] {
   min-height:116px; padding-top:14px; line-height:1.55;
 }
-body:is(.ath-home,.studio-ugc) form select[data-icon][data-surface=well]:disabled {
-  appearance:none; padding-right:40px;
+body:is(.ath-home,.studio-ugc) form select[data-icon][data-surface=well] {
+  appearance:none; padding-right:40px; cursor:pointer; text-overflow:ellipsis;
   background:var(--dropdown) right 14px center / 16px no-repeat,
     var(--inlay-icon) 14px center/19px no-repeat,linear-gradient(165deg,#010f1459,transparent 62%),var(--well-color);
+}
+body form.preview-form [data-surface=well]:enabled {
+  caret-color:var(--form-accent); transition:border-color var(--short),box-shadow var(--short);
+}
+body form.preview-form [data-surface=well]:enabled:hover { border-color:#81b9b6 }
+body form.preview-form [data-surface=well]:enabled:focus {
+  color:var(--form-ink); border-color:var(--form-accent);
+  box-shadow:inset 0 3px 6px #00101580,0 0 0 3px #4de7ca29;
+  outline:2px solid transparent; outline-offset:2px;
+}
+body form.preview-form select[data-surface=well]:open {
+  border-color:var(--form-accent); box-shadow:inset 0 3px 6px #00101580,0 0 0 3px #4de7ca29;
+}
+/* Keep the native select, including its keyboard and touch interactions. */
+body form.preview-form select option { color:#f5fcfa; background:#0b242c }
+@supports (appearance:base-select) and selector(select::picker(select)) {
+  body:is(.ath-home,.studio-ugc) form select[data-icon][data-surface=well],
+  body form.preview-form select::picker(select) {
+    appearance:base-select; white-space:normal; overflow-wrap:anywhere;
+    font:450 16px/1.45 'Space Grotesk',Space,Athlevato,Arial,sans-serif;
+  }
+  body form.preview-form select::picker-icon { display:none }
+  body form.preview-form select::picker(select) {
+    box-sizing:border-box; inline-size:anchor-size(width); max-inline-size:calc(100vw - 24px);
+    max-block-size:min(65svh,380px); padding:5px; margin-block:6px;
+    color:var(--form-ink); border:1px solid #609394; border-radius:14px;
+    background:linear-gradient(152deg,#15363d,#091c24);
+    box-shadow:inset 0 1px #effff924,0 3px #04171c,0 16px 35px #020e1599;
+  }
+  body form.preview-form select option {
+    min-height:46px; gap:9px; padding:10px 12px; cursor:pointer;
+    background:transparent; color:#e4f1f0; border-radius:9px; white-space:normal;
+  }
+  body form.preview-form select option:checked { background:#20454c; color:var(--form-accent) }
+  body form.preview-form select option:is(:hover,:focus-visible) {
+    background:#26595d; color:#fff; box-shadow:inset 0 0 0 1px #72dac9;
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html:not(.still) form.preview-form select:open::picker(select) { animation:show-choices .16s ease-out }
+    @keyframes show-choices { from { opacity:.4; transform:scale(.986) } }
+  }
 }
 body .preview-form :is(.form-help,.privacy-note,.form-actions p) {
   font:450 14px/1.48 'Space Grotesk',Space,Athlevato,Arial,sans-serif; color:var(--form-soft); letter-spacing:0;
@@ -137,7 +178,7 @@ body form button[data-surface=locked]:disabled .lock { color:#bcd3d2; border-col
   body .preview-form .form-heading .envelope { width:clamp(55px,16vw,72px); margin-right:0 }
   body .preview-form .form-heading h3 { font-size:clamp(23px,6.4vw,29px) }
   body .preview-form .form-heading .offline-info { font-size:12px }
-  body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well]:disabled { font-size:16px }
+  body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well] { font-size:16px }
 }
 @media(max-width:360px) {
   body:is(.ath-home,.studio-ugc) form.preview-form { --frame-pad:15px }
@@ -147,9 +188,11 @@ body form button[data-surface=locked]:disabled .lock { color:#bcd3d2; border-col
   body:is(.ath-home,.studio-ugc,.portal-studio) form [data-icon][data-surface=well]:disabled {
     padding-left:12px; color:GrayText; border:1px solid GrayText;
   }
+  body form.preview-form [data-surface=well]:enabled { color:FieldText; border-color:FieldText }
+  body form.preview-form [data-surface=well]:enabled:focus { outline-color:Highlight }
 }
 @container (max-width:290px) {
-  body.studio-ugc form.preview-form select[data-icon][data-surface=well]:disabled {
+  body.studio-ugc form.preview-form select[data-icon][data-surface=well] {
     padding-inline:37px 28px;
     background-position:right 8px center,10px center,center;
     background-size:14px,17px,cover;
