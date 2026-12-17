@@ -115,8 +115,18 @@
   function rememberSection(id) {
     if (!id || location.hash === '#'+id) return;
     history.replaceState(history.state, '', '#'+id);
-    document.dispatchEvent(new Event('ath-section'));
   }
+  // A language link is in the header. Reopen a matching FAQ without jumping
+  // to a fragment left behind by a previous visit further down the page.
+  const languageLink=document.querySelector('.languages a:not([aria-current])');
+  const translatedQuestion=new URLSearchParams(location.search).get('faq') || '';
+  languageLink?.addEventListener('click',()=>{
+    const dest=new URL(languageLink.href);
+    const selected=document.getElementById(location.hash.slice(1) || translatedQuestion);
+    if(selected?.matches('.audience-faq,details.answer,.faq-section')) dest.searchParams.set('faq',selected.id);
+    else dest.searchParams.delete('faq');
+    languageLink.href=dest.href;
+  });
   const faq = document.querySelector('.audience-faq');
   if (faq) {
     const sections = [faq,document.querySelector('.business-faq')];
@@ -151,7 +161,7 @@
       else if(['#unternehmen','#produktionsanfrage'].includes(hash)) select(1);
       else if(['#menschen','#bewerbung','#auszeichnungen'].includes(hash))select(0);
     }
-    select(0);route();
+    select(0);route(location.hash || '#'+translatedQuestion);
     // Switch the FAQ before native fragment navigation measures the destination.
     document.querySelectorAll('a[href^="#"]').forEach(link=>{
       link.addEventListener('click',e=>{
@@ -164,14 +174,14 @@
   const answers=document.querySelectorAll('details.answer[id]');
   if(answers.length) {
     function revealQuestion() {
-      const linked=document.getElementById(location.hash.slice(1));
+      const linked=document.getElementById(location.hash.slice(1) || translatedQuestion);
       if(linked?.matches('details.answer')) linked.open=true;
     }
     revealQuestion();
     window.addEventListener('hashchange',revealQuestion);
     answers.forEach(answer=>answer.addEventListener('toggle',()=>{
       if (answer.closest('[hidden]') || answer.classList.contains('folding')) return;
-      if (answer.open) rememberSection(answer.id);
+      if (answer.open && (location.hash || answer.id!==translatedQuestion)) rememberSection(answer.id);
       else if (location.hash==='#'+answer.id) {
         const section=answer.closest('.audience-faq, .faq-section');
         rememberSection(section?.querySelector('details[open]')?.id || section?.id || 'angebot');
