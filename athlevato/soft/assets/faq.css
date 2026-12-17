@@ -1,0 +1,84 @@
+/* A compact bench-mounted Fresnel on the same baseline as the first questions. */
+body .faq-heading { min-width:0 }
+body .faq-heading .studio-lamp {
+  --pool:0; --edge:#9ab8be; --lit:#8bf9df;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:relative; isolation:isolate; appearance:none; padding:0; border:0;
+  background:none; color:var(--edge); border-radius:14px; cursor:pointer;
+  margin:clamp(16px,2.2vw,38px) auto 0 0;
+  width:min(94%,clamp(280px,28vw,460px));
+  touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.studio-lamp canvas {
+  position:relative; width:100%; height:auto; aspect-ratio:456/372;
+  pointer-events:none; display:block; filter:drop-shadow(0 11px 8px #0003);
+}
+body .studio-lamp::before {
+  content:""; position:absolute; inset:3% -5% 7% 15%; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse 42% 50% at 57% 50%,#ffeabe36,#ffb95714 37%,transparent 99%);
+  opacity:var(--pool);
+}
+body .studio-lamp .lamp-label {
+  position:relative; display:inline-flex; align-items:center; pointer-events:none; gap:.55em;
+  font:550 clamp(13px,1vw,16px)/1.4 'Space Grotesk',Athlevato,Arial,sans-serif;
+  letter-spacing:.01em; text-transform:none; color:#d5e5e6;
+}
+body .studio-lamp .lamp-label::before {
+  content:""; width:1.9em; height:1em; border-radius:1em;
+  box-shadow:inset 0 2px 3px #000b,0 0 0 1px #618282,0 1px 2px #0006;
+  background:linear-gradient(#10272d,#21414a);
+}
+body .studio-lamp .lamp-label::after {
+  content:""; position:absolute; left:.14em; width:.72em; height:.72em;
+  transform:translateX(calc(var(--pool) * .9em)); border-radius:50%;
+  background:linear-gradient(#e0fff8,var(--lit) 45%,#3fb3ac);
+  box-shadow:inset 0 1px #fff9,0 1px 2px #000c,0 0 6px #68e4d759;
+}
+body .studio-lamp[aria-pressed=true] .lamp-label::after {
+  background:linear-gradient(white,#fff0c4 45%,#ffd383);
+  box-shadow:inset 0 1px #fff,0 1px 2px #000c,0 0 8px #fff0aa98;
+}
+body.studio-ugc .studio-lamp .lamp-label { color:#153d42 }
+body.studio-ugc .studio-lamp::before { background:radial-gradient(ellipse 42% 50% at 57% center,#ffda8250,transparent 99%) }
+body.ath-home .audience-faq { scroll-margin-top:clamp(68px,5vw,96px) }
+@media(max-width:760px) {
+  body.ath-home .audience-faq .faq-heading,body.studio-ugc .faq-grid .faq-heading {
+    display:grid; grid-template-columns:minmax(0,1fr) min(37vw,190px);
+    align-items:center; column-gap:3vw;
+  }
+  body.ath-home .audience-faq .faq-heading h2,body.studio-ugc .faq-grid .faq-heading h2 {
+    margin:0; font-size:clamp(33px,10.4vw,55px); text-wrap:balance;
+  }
+  body .faq-heading .studio-lamp { grid-column:2; grid-row:1; margin:0; width:100%; justify-self:end }
+  body .studio-lamp .lamp-label { font-size:12px }
+  body .faq-heading>p { grid-column:1/-1; margin:16px 0 0; max-width:42ch }
+  body.ath-home .audience-faq { padding-top:20px; row-gap:20px }
+  body.studio-ugc .faq-grid { row-gap:20px }
+}
+@media(forced-colors:active) {
+  body .studio-lamp .lamp-label { color:ButtonText }
+  body .studio-lamp { border:1px solid ButtonText }
+}
+
+/* Quoted fees belong to two separate casting calls. */
+#honorar { scroll-margin-top:clamp(20px,29vh,235px) }
+#honorar .fee-examples { margin:2px 0 16px; max-width:60ch }
+#honorar h3 { margin:0 0 14px; font:500 15px/1.45 'Space Grotesk',Athlevato,Arial,sans-serif; text-transform:none; letter-spacing:0; color:#bcd1d2 }
+#honorar dl {
+  display:grid; grid-template-columns:max-content minmax(0,1fr); align-items:center;
+  gap:15px clamp(16px,2.4vw,36px); margin:0; padding:0 12px 0 0;
+}
+#honorar dt {
+  color:var(--signal); font:600 clamp(24px,2vw,32px)/1.1 'Space Grotesk',Athlevato,Arial,sans-serif;
+  letter-spacing:-.04em; font-variant-numeric:tabular-nums;
+}
+#honorar small { display:block; font-size:13px; letter-spacing:0; font-weight:500; line-height:1.35 }
+#honorar dd { margin:0; font-size:16px; line-height:1.45; color:#f3f5ef; text-wrap:pretty }
+@media(max-width:760px) {
+  #honorar { scroll-margin-top:clamp(18px,calc(100svh - 460px),334px) }
+  #honorar dl { padding-right:0 }
+}
+@media(max-width:369px) {
+  #honorar { scroll-margin-top:clamp(0px,calc(100svh - 550px),315px) }
+}
