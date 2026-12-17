@@ -14,8 +14,8 @@
 <link rel="preload" href="../SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../Serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css">
-<link rel="stylesheet" href="film.css">
-<script src="film.js" defer></script>
+<link rel="stylesheet" href="film.css?v=dialog-1">
+<script src="film.js?v=dialog-1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -27,6 +27,12 @@
 <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
 <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="quiet" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16.5 9.5l5 5m0-5-5 5"/></symbol>
+<symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </svg>
 <a class="skip" href="#suche">Direkt zur Trainersuche</a>
@@ -44,10 +50,12 @@
 <picture class="on"><source media="(max-width:640px)" srcset="../img/ufer-s.webp"><img src="../img/ufer.webp" alt="" fetchpriority="high"></picture>
 <picture><source media="(max-width:640px)" srcset="../img/weg-s.webp"><img src="../img/weg.webp" alt="" fetchpriority="low"></picture>
 <picture><source media="(max-width:640px)" srcset="../img/freude-s.webp"><img src="../img/freude.webp" alt="" fetchpriority="low"></picture>
-<video id="film" data-src="video/lena.mp4" preload="none" muted playsinline disablepictureinpicture tabindex="-1"></video>
+<video id="film" data-src="video/lena.mp4?v=dialog-1" preload="none" muted playsinline disablepictureinpicture tabindex="-1"><track kind="captions" label="Deutsch" srclang="de" src="film-de.vtt"></video>
 </div>
 <div class="wrap stage">
 <div class="narrative">
+<div class="movie-options"><span id="words" hidden></span><button type="button" id="cc" aria-pressed="false" aria-label="UT – Untertitel" title="Untertitel einschalten"><span>UT</span></button>
+<button id="sound" aria-label="Mit Ton abspielen" data-audible="false" title="Film mit Ton starten"><svg aria-hidden="true"><use href="#speaker"/></svg><span>Mit Ton</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button></div>
 <div class="kicker"><svg aria-hidden="true"><use href="#pin"/></svg>Limburg an der Lahn <i></i><span id="time">07:12 Uhr</span>
 <button id="readfilm" aria-label="Film lesen" title="Film lesen" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/></svg><span>Film lesen</span></button></div>
 <div id="voice" aria-live="off" aria-atomic="true">
@@ -55,7 +63,7 @@
 <p>Acht Monate lagen Lenas Laufschuhe im Schrank. Heute steht sie an der Lahn. Trainerin Mira hört erst mal zu.</p>
 </div>
 <div class="actions">
-<a class="cta" href="#suche"><svg aria-hidden="true"><use href="#search"/></svg>Trainer finden</a>
+<a class="cta" href="#suche">Trainer finden<svg aria-hidden="true"><use href="#search"/></svg></a>
 <button id="next"><span>Weiter</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </div>
 </div>
@@ -80,11 +88,17 @@
 <div class="tools">
 <label>Ort oder PLZ<span class="loc"><svg aria-hidden="true"><use href="#pin"/></svg><input type="search" id="where" list="cities" placeholder="z. B. Limburg" autocomplete="off"></span></label>
 <datalist id="cities"></datalist>
-<label>Umkreis (km)<input type="number" min="0" step="any" id="range" inputmode="decimal" value="25" disabled></label>
-<label>Trainingsziel<select id="goal"><option>Alle Ziele</option><option>Wiedereinstieg</option><option>Laufen</option><option>Kraft aufbauen</option><option>Beweglichkeit</option></select></label>
-<label>Trainingsart<select id="mode"><option>Alle</option><option>Vor Ort</option><option>Online</option></select></label>
+<div class="radius"><label for="range">Umkreis (km)</label>
+<div class="stepper">
+<button type="button" aria-label="Umkreis um einen Kilometer verkleinern" data-delta="-1"><svg aria-hidden="true"><use href="#less"/></svg></button>
+<input type="text" inputmode="decimal" id="range" value="25" aria-describedby="range-help" autocomplete="off">
+<button type="button" aria-label="Umkreis um einen Kilometer vergrößern" data-delta="1"><svg aria-hidden="true"><use href="#more"/></svg></button>
+</div></div>
+<label>Trainingsziel<span class="select"><select id="goal"><option>Alle Ziele</option><option>Wiedereinstieg</option><option>Laufen</option><option>Kraft aufbauen</option><option>Beweglichkeit</option></select><svg aria-hidden="true"><use href="#angle"/></svg></span></label>
+<label>Trainingsart<span class="select"><select id="mode"><option>Alle</option><option>Vor Ort</option><option>Online</option></select><svg aria-hidden="true"><use href="#angle"/></svg></span></label>
 </div>
-<div class="summary"><span role="status" id="status"></span><button id="reset">Zurücksetzen</button></div>
+<div class="range-line"><span id="range-help"></span><button id="use-city" type="button"><svg aria-hidden="true"><use href="#pin"/></svg>Limburg wählen</button></div>
+<div class="summary"><span role="status" id="status"></span><button id="reset"><svg aria-hidden="true"><use href="#resetIcon"/></svg>Zurücksetzen</button></div>
 <div id="list"></div>
 <p class="note">Designvorschau mit erfundenen Profilen, KI-Video, KI-Bildern und beispielhaften Entfernungen. Kein Versand, keine Buchung.</p>
 </section>

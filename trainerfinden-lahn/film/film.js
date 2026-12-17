@@ -14,6 +14,25 @@ const moments=[0,10,20,30];
 const budgetMode=navigator.connection?.saveData;
 let step=0, startTouch, pending=null, playing=false, raf=0, request=0;
 video.defaultMuted=video.muted=true;
+let audible=false, heard=false;
+const sound=$('#sound');
+function setSound(on){
+  audible=on;
+  video.muted=!on;
+  sound.dataset.audible=String(on);
+  sound.title=on?'Ton ausschalten':heard?'Ton anschalten':'Mit Ton abspielen';
+  sound.setAttribute('aria-label',sound.title);
+  sound.querySelector('span').textContent=on?'Ton aus':heard?'Ton an':'Mit Ton';
+  sound.querySelector('use').setAttribute('href',on?'#quiet':'#speaker');
+}
+sound.onclick=()=>{
+  if(audible){setSound(false);return}
+  // The first deliberate tap should include the opening line, even after muted autoplay.
+  if(!heard || video.ended)seek(0);
+  setSound(true);
+  heard=true;
+  playback(true);
+};
 
 function progress(value){
   stops[step].style.setProperty('--progress',String(Math.max(0,Math.min(1,value))));
@@ -79,7 +98,7 @@ function playback(on){
     pending=step;
     video.src=video.dataset.src;
   }
-  video.muted=true;
+  video.muted=!audible;
   controls(true);
   video.play().catch(()=>{
     if(request===turn)controls(false);
@@ -110,6 +129,7 @@ video.addEventListener('error',()=>{
   msg.textContent='Film nicht verfügbar. Du kannst durch die Bilder blättern.';
   msg.hidden=false;
   toggle.hidden=true;
+  sound.parentElement.hidden=true;
 });
 toggle.onclick=()=>playback(!playing);
 stops.forEach(b=>b.onclick=()=>chapter(+b.dataset.step));
@@ -162,6 +182,23 @@ const cities=Object.keys(places);
 $('#cities').innerHTML=cities.map(c=>'<option value="'+c+'"></option>').join('');
 const where=$('#where'),range=$('#range'),goal=$('#goal'),mode=$('#mode');
 const saved=new Set();
+function kmValue(){
+  const raw=range.value.trim().replace(',','.');
+  return /^(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)$/.test(raw) && Number.isFinite(+raw)?+raw:null;
+}
+function adjustKm(delta){
+  const next=Math.max(0,(kmValue()??25)+delta);
+  range.value=String(Number(next.toFixed(5))).replace('.',',');
+  render();
+}
+all('[data-delta]').forEach(button=>button.onclick=()=>adjustKm(+button.dataset.delta));
+range.addEventListener('keydown',e=>{
+  if(e.key==='ArrowUp' || e.key==='ArrowDown'){
+    e.preventDefault();
+    adjustKm(e.key==='ArrowUp'?1:-1);
+  }
+});
+$('#use-city').onclick=()=>{where.value='Limburg';render();where.focus()};
 function distance(a,b){
   const [x,y]=places[a],[u,v]=places[b];
   return Math.round(Math.hypot((x-u)*111,(y-v)*71)*10)/10;
@@ -179,16 +216,25 @@ function render(){
   where.disabled=online;
   const q=online?'':where.value.trim().toLowerCase().replace(/ an der lahn$| a\. d\. lahn$| am main$/,'');
   const city=q && cities.find(c=>c.toLowerCase()===q || places[c].slice(2).includes(q));
-  range.disabled=!city;
+  const km=kmValue();
   const g=goal.selectedIndex;
-  const valid=!city || (range.validity.valid && range.value!=='');
+  const valid=km!==null;
+  const radiusLabel=valid?km.toLocaleString('de-DE',{maximumFractionDigits:5})+' km':'';
+  $('[data-delta="-1"]').disabled=km===0;
+  range.setAttribute('aria-invalid',String(!valid));
+  $('#use-city').hidden=online || !!city || !valid;
+  $('#range-help').textContent=!valid?'Gib eine Zahl ab 0 ein, zum Beispiel 7,5.':
+    online?'Online ist der Ort egal. Dein Umkreis bleibt für die Suche vor Ort erhalten.':
+    city?radiusLabel+' Luftlinie ab '+city+'.'+(mode.selectedIndex===0?' Online-Angebote sind ortsunabhängig.':''):
+    q?'Wähle einen Beispielort. Dieser Ort ist in der Vorschau nicht hinterlegt.':
+    'Wähle einen Ort für deinen Umkreis von '+radiusLabel+'.';
   const hits=people.map((p,i)=>({i,p,d:city && p.city!=='Online'?distance(city,p.city):0})).filter(({p})=>!g || p.goals.includes(g));
   const local=online?[]:hits.filter(({p})=>p.city!=='Online').sort((a,b)=>a.d-b.d);
-  const close=local.filter(({d})=>!q || (city && valid && d<=+range.value));
+  const close=local.filter(({d})=>!q || (city && valid && d<=km));
   const remote=mode.selectedIndex===1?[]:hits.filter(({p})=>p.city==='Online');
   const total=close.length+remote.length;
   const count=total+(total===1?' Beispielprofil':' Beispielprofile');
-  $('#status').textContent=count+(city?' · '+city+' · ca. Luftlinie':'');
+  $('#status').textContent=count+(city && valid?' · '+radiusLabel:'');
   $('#reset').hidden=!where.value && !mode.selectedIndex && !g && range.value==='25';
   function group(items,title){
     if(!items.length)return '';
@@ -200,7 +246,7 @@ function render(){
     const unknown=q && !city;
     let message=unknown?'Probiere Limburg (65549), Diez (65582), Elz (65604), Wiesbaden, Frankfurt oder Koblenz.':!valid?'Gib einen Umkreis ab 0 km ein.':'Wähle ein anderes Ziel oder eine andere Trainingsart.';
     if(city && valid && local.length)message='Das nächste Beispiel liegt rund '+Math.ceil(local[0].d)+' km entfernt.';
-    empty='<div class="empty"><h3>'+(unknown?'Dieser Ort fehlt in der Vorschau.':online?'Kein passendes Online-Profil.':'Kein passendes Profil vor Ort.')+'</h3><p>'+message+'</p>'+(city && local.length?'<button class="link" data-expand="'+Math.ceil(local[0].d)+'">Umkreis erweitern</button>':'')+'<button class="link" data-clear>Alle zeigen</button></div>';
+    empty='<div class="empty"><h3>'+(unknown?'Dieser Ort fehlt in der Vorschau.':online?'Kein passendes Online-Profil.':'Kein passendes Profil vor Ort.')+'</h3><p>'+message+'</p>'+(city && valid && local.length?'<button class="link" data-expand="'+Math.ceil(local[0].d)+'">Auf '+Math.ceil(local[0].d)+' km erweitern</button>':'')+'<button class="link" data-clear>Alle zeigen</button></div>';
   }
   $('#list').innerHTML=empty+((q||mode.selectedIndex)?group(close,'Vor Ort')+group(remote,'Online · ortsunabhängig'):group([...close,...remote],''));
 }
@@ -283,3 +329,85 @@ document.addEventListener('click',e=>{
   if('clear' in d)reset();
   if('expand' in d){range.value=d.expand;render();range.focus()}
 });
+
+// The arrow shares the same travel as the key. Its bevel catches the pointer's light.
+const keySelector='.cta,.pro,.heart,.saved,.dismiss,.back,.open,.meet,#next,#readfilm,#toggle,#sound,.stops button,.switch button,.stepper button,#reset,#use-city,.link,.samplepic,summary';
+function finishKeys(root){
+  for(const key of root.querySelectorAll('.cta:not(.finished)')){
+    const cap=document.createElement('span');
+    cap.className='key-label';
+    const end=document.createElement('span');
+    end.className='key-end';
+    end.setAttribute('aria-hidden','true');
+    const glyph=key.querySelector('svg');
+    if(glyph)end.append(glyph);
+    else end.innerHTML=icon('arrow');
+    cap.append(...key.childNodes);
+    key.append(cap,end);
+    key.classList.add('finished');
+  }
+}
+finishKeys(document);
+const keyUpdates=new MutationObserver(entries=>{
+  for(const entry of entries){
+    if(entry.addedNodes.length && !entry.target.closest('.cta'))finishKeys(entry.target);
+  }
+});
+for(const root of [$('#offer'),$('#panel')])keyUpdates.observe(root,{childList:true});
+let down=null,lit=null;
+function up(){
+  if(!down)return;
+  down.classList.remove('pushed');
+  down=null;
+}
+function unlight(){
+  if(!lit)return;
+  for(const property of ['--shine','--beam','--tilt-x','--tilt-y'])lit.style.removeProperty(property);
+  lit=null;
+}
+document.addEventListener('pointermove',e=>{
+  if(e.pointerType!=='mouse'||motion.matches)return;
+  const key=e.target.closest(keySelector);
+  if(lit!==key)unlight();
+  if(!key||key.disabled)return;
+  lit=key;
+  const r=key.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+  key.style.setProperty('--shine',Math.round(x*100)+'%');
+  key.style.setProperty('--beam',Math.round(y*100)+'%');
+  key.style.setProperty('--tilt-x',((.5-y)*5).toFixed(2)+'deg');
+  key.style.setProperty('--tilt-y',((x-.5)*3).toFixed(2)+'deg');
+},{passive:true});
+document.addEventListener('pointerdown',e=>{
+  up();
+  const key=e.target.closest(keySelector);
+  if(!key||key.disabled||e.button!==0)return;
+  down=key;key.classList.add('pushed');
+},{passive:true});
+for(const event of ['pointerup','pointercancel','dragstart','blur'])window.addEventListener(event,up);
+document.addEventListener('pointerout',e=>{if(!e.relatedTarget){up();unlight()}});
+document.addEventListener('keydown',e=>{
+  if((e.key===' '||e.key==='Enter') && !e.repeat && e.target.matches('button,a,summary')){
+    up();down=e.target;down.classList.add('pushed');
+  }
+});
+document.addEventListener('keyup',up);
+motion.addEventListener('change',unlight);
+
+
+// Keep the caption text inside the visible crop, independent of the native video frame.
+const subtitleTrack=video.textTracks[0],cc=$('#cc'),words=$('#words');
+function showWords(){
+  const enabled=cc.getAttribute('aria-pressed')==='true';
+  const lines=enabled?Array.from(subtitleTrack.activeCues||[],c=>c.text).join(' '):'';
+  words.textContent=lines;
+  words.hidden=!lines;
+}
+cc.addEventListener('click',()=>{
+  const enable=cc.getAttribute('aria-pressed')!=='true';
+  cc.setAttribute('aria-pressed',String(enable));
+  cc.title=enable?'Untertitel ausschalten':'Untertitel einschalten';
+  if(enable)subtitleTrack.mode='hidden';
+  showWords();
+});
+subtitleTrack.addEventListener('cuechange',showWords);
