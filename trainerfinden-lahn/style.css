@@ -328,3 +328,18 @@ dialog:has(.fullprofile){width:min(94vw,460px)}
 .fullprofile .bio p{line-height:1.45}
 .fullprofile .cta{margin-top:20px}
 }
+section[tabindex="-1"]:focus{box-shadow:none}
+input::placeholder{color:#536b63;opacity:1}
+.stops button[aria-current] span:before{
+  content:'';position:absolute;left:0;top:7px;z-index:1;width:8px;height:8px;
+  border-radius:50%;background:#c9ffe3;box-shadow:0 0 6px #93f6cd,0 0 15px #93f6cdab;
+  transform:translateX(-50%);animation:lantern 11s linear both
+}
+@keyframes lantern{to{left:100%}}
+.paused .stops button[aria-current] span:before{left:100%;animation:none}
+@media(min-width:761px) and (max-width:900px){
+.stage{min-height:640px}
+.frames img{object-position:72% center}
+#voice p{font-size:17px}
+.actions{font-size:16px;gap:22px}
+}
