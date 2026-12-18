@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082829">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; media-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Trainerfinden – Finde deinen Personal Trainer | Lena und Mira an der Lahn</title>
+<meta name="description" content="Lenas erster Tag zurück an der Lahn. Eine fiktive Geschichte mit interaktiver Trainersuche und Beispielprofilen.">
+<link rel="preload" as="image" media="(max-width:640px) and (max-resolution:1.99dppx)" href="../img/ufer-s.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width:641px), (min-resolution:2dppx)" href="../img/ufer.webp" fetchpriority="high">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../SpaceGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../Serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../foto/foto.css">
+<link rel="stylesheet" href="dialog.css">
+<script src="dialog.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.8 12.5C-2 6 6.4-1.6 12 5.5 17.6-1.6 26 6 20.2 12.5Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+<symbol id="angle" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<a class="skip" href="#suche">Direkt zur Trainersuche</a>
+<header class="wrap">
+<a href="#start" aria-label="Trainerfinden – Start"><img class="logo" src="../logo.svg" alt="Trainerfinden von Kinevato"></a>
+<nav aria-label="Hauptmenü">
+<a href="#suche">Trainersuche</a>
+<button class="saved" data-saved aria-label="Merkliste"><svg aria-hidden="true"><use href="#heart"/></svg><span>Merkliste</span><b hidden>0</b></button>
+<a class="pro" href="#trainer">Für Trainer <svg aria-hidden="true"><use href="#go"/></svg></a>
+</nav>
+</header>
+<main>
+<section data-page="0" data-turn="0" data-part="0" id="start" aria-label="Lenas Wiedereinstieg, eine Beispielgeschichte" aria-roledescription="Fotogeschichte mit fünf Sprechblasen">
+<button class="skip" id="read-story" type="button" aria-haspopup="dialog">Ganzes Gespräch lesen</button>
+<div class="frames" aria-hidden="true">
+<picture class="on"><source media="(max-width:640px) and (max-resolution:1.99dppx)" srcset="../img/ufer-s.webp"><img src="../img/ufer.webp" alt="" fetchpriority="high"></picture>
+<picture><source media="(max-width:640px) and (max-resolution:1.99dppx)" srcset="../img/weg-s.webp"><img src="../img/weg.webp" alt="" fetchpriority="low"></picture>
+<picture><source media="(max-width:640px) and (max-resolution:1.99dppx)" srcset="../img/freude-s.webp"><img src="../img/freude.webp" alt="" fetchpriority="low"></picture>
+</div>
+<div class="wrap stage">
+<div class="narrative">
+<div class="exchange">
+  <div class="bubble" data-speaker="lena">
+    <svg class="tail" viewBox="0 0 42 27" aria-hidden="true" focusable="false"><path d="M1 0C11 12 27 21 41 25L1 27C5 21 6 10 1 0Z"/></svg>
+    <span class="byline">Lena</span>
+    <span class="quote">Ich schaff keinen Kilometer.</span>
+  </div>
+</div>
+<div class="kicker"><svg aria-hidden="true"><use href="#pin"/></svg>Limburg an der Lahn <i></i><span id="time">07:12 Uhr</span></div>
+<div id="chapter-message" role="status" aria-atomic="true" class="visually-hidden"></div>
+<div id="voice">
+<h1>Acht Monate<br><em>Pause.</em></h1>
+<p>So lange lagen Lenas Laufschuhe im Schrank. Heute trifft sie zum ersten Mal ihre Trainerin Mira.</p>
+</div>
+<div class="actions">
+<a class="cta" href="#suche">Trainer finden<svg aria-hidden="true"><use href="#search"/></svg></a>
+<button id="next" aria-label="Weiter zum nächsten Satz"><span>Weiter</span> <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+</div>
+<div class="rail">
+<div class="chapters" role="group" aria-label="Lenas Geschichte">
+<button class="circle" id="toggle" aria-label="Geschichte pausieren" aria-controls="start"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+<div class="stops" role="group" aria-label="Kapitel wählen">
+<button aria-current="step" data-step="0">01 <span>Die Pause</span></button>
+<button data-step="1">02 <span>Die Laterne</span></button>
+<button data-step="2">03 <span>Noch eine?</span></button>
+</div>
+</div>
+<button class="meet" aria-label="Mira kennenlernen" data-profile="0"><img src="../img/mira.webp" alt=""> <span>Mira kennenlernen</span> <svg aria-hidden="true"><use href="#go"/></svg></button>
+</div>
+</div>
+</section>
+<section class="wrap find" id="suche" tabindex="-1">
+<div class="kicker">Trainersuche</div>
+<div class="headline"><h2>Wer passt <em>zu dir?</em></h2><button class="saved" aria-label="Merkliste" data-saved><svg aria-hidden="true"><use href="#heart"/></svg>Merkliste <b hidden>0</b></button></div>
+<p class="intro">Finde jemanden, bei dem du gerne anfängst. Vor Ort oder online.</p>
+<div class="tools">
+<label>Ort oder PLZ<span class="loc"><svg aria-hidden="true"><use href="#pin"/></svg><input type="search" id="where" list="cities" placeholder="z. B. Limburg" autocomplete="off"></span></label>
+<datalist id="cities"></datalist>
+<div class="radius"><label for="range">Umkreis (km)</label>
+<div class="stepper">
+<button type="button" aria-label="Umkreis um einen Kilometer verkleinern" data-delta="-1"><svg aria-hidden="true"><use href="#less"/></svg></button>
+<input type="text" inputmode="decimal" id="range" value="25" aria-describedby="range-help" autocomplete="off">
+<button type="button" aria-label="Umkreis um einen Kilometer vergrößern" data-delta="1"><svg aria-hidden="true"><use href="#more"/></svg></button>
+</div></div>
+<label>Trainingsziel<span class="select"><select id="goal"><option>Alle Ziele</option><option>Wiedereinstieg</option><option>Laufen</option><option>Kraft aufbauen</option><option>Beweglichkeit</option></select><svg aria-hidden="true"><use href="#angle"/></svg></span></label>
+<label>Trainingsart<span class="select"><select id="mode"><option>Alle</option><option>Vor Ort</option><option>Online</option></select><svg aria-hidden="true"><use href="#angle"/></svg></span></label>
+</div>
+<div class="range-line"><span id="range-help"></span><button id="use-city" type="button"><svg aria-hidden="true"><use href="#pin"/></svg>Limburg wählen</button></div>
+<div class="summary"><span role="status" id="status"></span><button id="reset"><svg aria-hidden="true"><use href="#resetIcon"/></svg>Zurücksetzen</button></div>
+<div id="list"></div>
+<p class="note">Designvorschau mit erfundenen Profilen, KI-Bildern und beispielhaften Entfernungen. Kein Versand, keine Buchung.</p>
+</section>
+<section id="trainer" tabindex="-1">
+<div class="wrap">
+<div class="kicker">Für Trainerinnen und Trainer</div>
+<h2>Wie fängt die erste Stunde <em>bei dir an?</em></h2>
+<p class="intro">Auf Miras Karte steht „Lauftraining“. Auf ihrer eigenen Seite liest Lena, dass sie auch mit einer Runde Gehen anfangen kann.</p>
+<div class="compare">
+<div class="example">
+<div class="switch" role="group" aria-label="Miras Auftritt vergleichen"><button aria-pressed="false" data-plan="0">Standard</button><button aria-pressed="true" data-plan="1">Premium</button></div>
+<div id="sample"></div>
+</div>
+<div class="offer" aria-live="polite" id="offer"></div>
+</div>
+<details><summary>Was gilt für die ersten 50 Premiumprofile?</summary><p>Gehörst du zu den ersten 50, die Premium verbindlich buchen, zahlst du 36 € pro Jahr, solange du nicht kündigst. Für alle weiteren Buchungen gilt ab dem zweiten Jahr der reguläre Preis von 49 € pro Jahr. Verfügbarkeit auf Anfrage. Alle Preise brutto, Stand 13.12.2026.</p></details>
+<details><summary>Wie wird mein Profil bekannt?</summary><p>Wir bauen die Bekanntheit von trainerfinden.de auf, damit Menschen, die einen Trainer suchen, auch dein Angebot entdecken können. Wie viele Anfragen du erhältst, können wir noch nicht einschätzen.</p></details>
+<details><summary>Ist der Werbeplatz im Preis enthalten?</summary><p>Der Werbeplatz auf der Startseite wird unabhängig von der Profilart für jeweils einen Monat per Gebot vergeben. Auch mit der kostenlosen Karte kannst du mitbieten. In dieser Vorschau sind keine Gebote möglich.</p></details>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#start"><img class="logo" src="../logo.svg" alt="Trainerfinden – zum Start"></a><span>Designvorschau · Fiktive Geschichte und Profile · KI-Motive</span><a href="https://trainerfinden.de/impressum.html">Impressum</a><a href="https://trainerfinden.de/datenschutz.html">Datenschutz</a></div></footer>
+<dialog aria-labelledby="dialogtitle"><button class="circle dismiss" aria-label="Schließen"><svg aria-hidden="true"><use href="#close"/></svg></button><div id="panel"></div></dialog>
+</body></html>
